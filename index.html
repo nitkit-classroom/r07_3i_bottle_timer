@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bottle Timer（計測システム）</title>
+  <meta name="description" content="知的処理を応用したロボット開発 計測システム（ボトルタイマー）のWeb版">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="viewport">
+    <!-- 元の Python 版（OpenCV 1200x680）と同じ座標系のステージ。画面に合わせて拡大縮小する -->
+    <div id="stage" role="application" aria-label="Bottle Timer">
+      <div id="circles" aria-hidden="true"></div>
+
+      <div class="label" style="left:600px; top:90px; font-size:36px;">Timer</div>
+      <div id="timer" class="label" style="left:600px; top:220px; font-size:150px; font-weight:700;"
+           role="timer" aria-live="off">0:00</div>
+
+      <div class="label" style="left:520px; top:330px; font-size:60px;">GreenBottle: <span id="gb">0</span></div>
+      <div class="label" style="left:520px; top:450px; font-size:60px;">RedBottle: <span id="rb">0</span></div>
+
+      <div class="label" style="left:400px; top:560px; font-size:66px; font-weight:700;">Score:</div>
+      <div id="score" class="label" style="left:720px; top:560px; font-size:66px; font-weight:700;"
+           aria-live="polite">0</div>
+
+      <button class="btn" data-action="setup" style="left:155px; top:160px; width:200px; height:64px;">SETUP</button>
+      <button class="btn" data-action="start" style="left:830px; top:120px; width:230px; height:64px;">START</button>
+      <button class="btn" data-action="pause" style="left:830px; top:200px; width:230px; height:64px;">PAUSE</button>
+
+      <button class="btn arrow" data-action="gb-up"   aria-label="GreenBottle を増やす" style="left:830px; top:280px; width:100px; height:56px;">▲</button>
+      <button class="btn arrow" data-action="gb-down" aria-label="GreenBottle を減らす" style="left:960px; top:280px; width:100px; height:56px;">▼</button>
+      <button class="btn arrow" data-action="rb-up"   aria-label="RedBottle を増やす"   style="left:830px; top:400px; width:100px; height:56px;">▲</button>
+      <button class="btn arrow" data-action="rb-down" aria-label="RedBottle を減らす"   style="left:960px; top:400px; width:100px; height:56px;">▼</button>
+    </div>
+  </main>
+
+  <div id="toolbar">
+    <button id="fullscreen" type="button" title="全画面表示（F キー）">⛶ 全画面</button>
+    <button id="help-toggle" type="button" title="操作方法（? キー）">？</button>
+  </div>
+
+  <dialog id="help">
+    <h2>操作方法</h2>
+    <ul>
+      <li><b>SETUP</b>：タイマーを 5:00 にし、10 個の円のうち 7 個を緑・3 個をピンクにランダム配置。GreenBottle=7、RedBottle=3。</li>
+      <li><b>START / PAUSE</b>：タイマーの開始・一時停止。0:00 になると 3 秒間ブザーが鳴ります。</li>
+      <li><b>▲ / ▼</b>：GreenBottle・RedBottle の本数を増減（スコアは自動計算）。</li>
+      <li>スコア = (7 − GreenBottle) × 3 + RedBottle × 3 − (3 − RedBottle) × 3（0 未満は 0）</li>
+    </ul>
+    <h3>キーボード</h3>
+    <ul>
+      <li><kbd>S</kbd> SETUP　<kbd>Space</kbd> START / PAUSE 切り替え</li>
+      <li><kbd>G</kbd> / <kbd>Shift</kbd>+<kbd>G</kbd> GreenBottle 増 / 減</li>
+      <li><kbd>R</kbd> / <kbd>Shift</kbd>+<kbd>R</kbd> RedBottle 増 / 減</li>
+      <li><kbd>F</kbd> 全画面　<kbd>?</kbd> このヘルプ</li>
+    </ul>
+    <form method="dialog"><button>閉じる</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
